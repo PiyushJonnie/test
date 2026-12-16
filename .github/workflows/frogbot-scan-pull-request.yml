@@ -12,6 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     environment: frogbot
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Install npm dependencies
+        run: npm install
       - uses: jfrog/frogbot@v3
         env:
           JF_URL: ${{ secrets.JF_URL }}
