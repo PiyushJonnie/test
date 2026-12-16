@@ -2,6 +2,7 @@
   "name": "frogbot-client-demo",
   "version": "1.0.0",
   "dependencies": {
+    "minimist": "1.2.5",
     "axios": "0.21.1",
     "lodash": "4.17.15"
   }
