@@ -1,6 +1,6 @@
 name: "Frogbot Scan Pull Request"
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize]
 permissions:
   pull-requests: write
@@ -10,11 +10,8 @@ permissions:
 jobs:
   scan-pull-request:
     runs-on: ubuntu-latest
-    environment: frogbot
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install npm dependencies
         run: npm install
       - uses: jfrog/frogbot@v3
